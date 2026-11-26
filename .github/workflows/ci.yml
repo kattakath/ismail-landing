@@ -8,13 +8,17 @@ name: ci
 # skippable job must never BE the required check (GitHub docs; see kattakath/.github README).
 
 on:
+  # The owner's changes land by direct push (admin bypass), so CI runs on push to main too.
+  push:
+    branches: [main]
   pull_request:
   merge_group:
     types: [checks_requested]
   workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  # A push run is keyed on its sha: a ref key would let the next push cancel its pending run.
+  group: ci-${{ github.event.pull_request.number || (github.event_name == 'push' && github.sha) || github.ref }}
   # Supersede stale PR runs; never cancel a queue run (the queue would eject the PR).
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
@@ -24,18 +28,18 @@ permissions:
 jobs:
   gate:
     if: ${{ !cancelled() }}
-    needs: [gitleaks, links, svg, design-system]
+    needs: [gitleaks, links, svg, design-system, flake-check]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
       # `expect` holds a deliberate SECOND copy of gitleaks's `if:`. If the two drift, gate goes red.
-      # links / svg / design-system have no `if:`, so they must always succeed.
+      # links / svg / design-system / flake-check have no `if:`, so they must always succeed.
       - uses: kattakath/.github/actions/gate@3d5ad5b9e04c853dbb0d82446255c9ef9230332a
         with:
           needs: ${{ toJSON(needs) }}
           expect: >-
             {"gitleaks": ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || vars.QUEUE_ENABLED != 'true' }},
-             "links": true, "svg": true, "design-system": true}
+             "links": true, "svg": true, "design-system": true, "flake-check": true}
 
   # Secrets over the WHOLE history (a value one commit adds and a later one removes still leaks).
   gitleaks:
@@ -96,3 +100,23 @@ jobs:
           grep -rlF --include='*.html' "/vendor/duochrome-$v.css" . | sort > linked
           git ls-files '*.html' | sed 's|^|./|' | sort > pages
           diff pages linked || { echo "::error::a page does not load /vendor/duochrome-$v.css"; exit 1; }
+
+  # Every check on both Linux arches the kit targets: the devShell's toolchain, treefmt,
+  # and each generated file's drift check (files:<path>).
+  flake-check:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: nix flake check
+        run: nix flake check --print-build-logs
