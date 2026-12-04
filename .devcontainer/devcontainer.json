@@ -32,8 +32,8 @@
   },
   "image": "ghcr.io/kattakath/devcontainer:1",
   "name": "ismail-landing",
+  "onCreateCommand": "git -C / config --global --add safe.directory ${containerWorkspaceFolder}",
   "postCreateCommand": "direnv allow ${containerWorkspaceFolder}",
-  "postStartCommand": "git -C / config --global --add safe.directory ${containerWorkspaceFolder}",
   "workspaceFolder": "/workspaces/ismail-landing",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/ismail-landing,type=bind"
 }
