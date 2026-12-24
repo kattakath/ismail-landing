@@ -269,12 +269,21 @@ p {
   gap: var(--s3);
   flex-wrap: wrap;
 }
+/* the framed picture and the hero's buttons share one line (--rule-loud). The buttons
+   give the extra 2px back from their padding, so their size does not change. */
 .hero-media {
-  position: relative;
   min-width: 0;
-  border: var(--rule-base) solid currentColor;
-  min-height: clamp(160px, 42vw, 480px);
-  background: var(--ink);
+  align-self: center;
+  border: var(--rule-loud) solid currentColor;
+}
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero--picture .dc-btn {
+  padding: var(--s4) 26px;
+  border-width: var(--rule-loud);
 }
 
 /* ---------- stat band: rules, no boxes ---------- */
