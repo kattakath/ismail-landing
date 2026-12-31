@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
+<!-- shared:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Ismail Kattakath">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/site.js" defer></script>
+<!-- /shared:head -->
 
 <title>Ismail Kattakath, Principal Software Engineer, AI Platforms &amp; Cloud</title>
 <meta name="description" content="Principal software engineer. I build AI platforms and the cloud underneath them, then I check what they cost, who can get in, and whether the answer is right.">
 <link rel="canonical" href="https://ismail.kattakath.com/">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="author" content="Ismail Kattakath">
-<meta name="theme-color" content="#ffd23f">
-
-<!-- Open Graph -->
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ismail Kattakath, Principal Software Engineer">
 <meta property="og:description" content="You bring the product, I build the factory. AI platforms and the cloud underneath them. Production systems, not demos, since 2010.">
@@ -26,25 +31,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="profile:first_name" content="Ismail">
 <meta property="profile:last_name" content="Kattakath">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ismail Kattakath, Principal Software Engineer">
-<meta name="twitter:description" content="You bring the product, I build the factory. AI platforms and the cloud underneath them. Production systems, not demos, since 2010.">
-<meta name="twitter:image" content="https://ismail.kattakath.com/og.png">
-<meta name="twitter:image:alt" content="Ismail Kattakath, Principal Software Engineer: You bring the product, I build the factory.">
-
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/roboto-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/vendor/duochrome-1.1.0.css?v=20261230b">
-<link rel="stylesheet" href="/styles.css?v=20261230b">
-<script src="/dither-1bit.js?v=20261230b" defer></script>
-<script src="/site.js?v=20261230b" defer></script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,74 +70,70 @@
 }
 </script>
 </head>
-<body class="morning">
+<body>
 
+<!-- shared:header -->
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header" role="banner">
-  <a class="brand" href="/" aria-label="Ismail Kattakath — home">
-    <img src="/logo.svg" alt="Ismail Kattakath" width="1120" height="460">
-  </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
-    <span class="nav-toggle-glyph" aria-hidden="true"></span><span class="nav-toggle-text">Menu</span>
-  </button>
-  <nav id="primary-nav" class="nav" aria-label="Primary">
-    <a href="#work">Work</a>
-    <a href="#stack">Skills</a>
-    <a href="https://jsonresume.org/@ismailkattakath?theme=flat" target="_blank" rel="noopener">Resume<span class="dc-sr-only"> (opens in new tab)</span></a>
-    <a href="#contact">Contact</a>
-    <a class="dc-btn nav-cta" href="https://calendly.com/ismailkattakath/google-meet" target="_blank" rel="noopener">Book a call<span class="dc-sr-only"> (opens in new tab)</span></a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/logo.svg" alt="Ismail Kattakath, home" width="1120" height="460"></a>
+  <button class="btn btn--sm nav-toggle" type="button" popovertarget="nav">Menu</button>
+  <nav id="nav" class="nav" aria-label="Primary" popover>
+    <a href="/#work">Work</a>
+    <a href="/#skills">Skills</a>
+    <a href="https://jsonresume.org/@ismailkattakath?theme=flat" target="_blank" rel="noopener">Resume<span class="sr-only"> (opens in new tab)</span></a>
+    <a href="/#contact">Contact</a>
+    <a class="btn btn--sm" href="https://calendly.com/ismailkattakath/google-meet" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens in new tab)</span></a>
   </nav>
 </header>
+<!-- /shared:header -->
 
 <main id="main" tabindex="-1">
 
-  <section id="top" class="hero hero--morning" aria-label="Introduction">
-    <div class="hero-col">
+  <section class="hero hero--picture" aria-label="Introduction">
+    <div class="hero-copy">
       <p class="hero-role">Principal Software Engineer</p>
-      <h1 class="hero-title"><span>You bring the product,</span> <span>I build the factory.</span></h1>
-      <p class="hero-lead">I build AI platforms and the cloud underneath them. Production systems, not demos, since 2010.</p>
-      <div class="hero-cta">
-        <a class="dc-btn dc-btn--lg dc-btn--fill" href="https://calendly.com/ismailkattakath/google-meet" target="_blank" rel="noopener">Book a call<span class="dc-sr-only"> (opens in new tab)</span></a>
-        <a class="dc-btn dc-btn--lg" href="mailto:ismail@kattakath.com">Email me</a>
+      <h1><span>You bring the product,</span> <span>I build the factory.</span></h1>
+      <p class="lead">I build AI platforms and the cloud underneath them. Production systems, not demos, since 2010.</p>
+      <div class="btn-row">
+        <a class="btn btn--fill" href="https://calendly.com/ismailkattakath/google-meet" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens in new tab)</span></a>
+        <a class="btn" href="mailto:ismail@kattakath.com">Email me</a>
       </div>
       <p class="hero-note">Open to principal and staff roles, and consulting. Remote from Toronto.</p>
     </div>
-    <img class="hero-scene" src="/hero-morning.svg?v=20261230b" width="520" height="460" fetchpriority="high" alt="An engineer in a white hard hat, seen from behind, raises rolled-up plans and briefs a crew of four robots at a building site at sunrise.">
+    <img class="hero-picture" src="/hero-morning.svg" width="520" height="460" fetchpriority="high" alt="An engineer in a white hard hat, seen from behind, raises rolled-up plans and briefs a crew of four robots at a building site at sunrise.">
   </section>
 
-  <section class="section section--glance" aria-label="At a glance">
-    <div class="stat-band">
-      <div class="stat"><p class="dc-num stat-num">99.5%</p><p class="stat-label">Uptime</p></div>
-      <div class="stat"><p class="dc-num stat-num">100K+</p><p class="stat-label">Users</p></div>
-      <div class="stat"><p class="dc-num stat-num">4h → 20m</p><p class="stat-label">Release time</p></div>
-      <div class="stat"><p class="dc-num stat-num">25K+</p><p class="stat-label">Single sign-on users</p></div>
+  <section class="section" aria-label="At a glance">
+    <div class="stats">
+      <div><p class="title">99.5%</p><p>Uptime</p></div>
+      <div><p class="title">100K+</p><p>Users</p></div>
+      <div><p class="title">4h → 20m</p><p>Release time</p></div>
+      <div><p class="title">25K+</p><p>Single sign-on users</p></div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="story-h">
     <div class="section-head">
-      <span class="sec-num">01</span>
       <h2 id="story-h">It said it was fine</h2>
-      <span class="dc-label">One short story</span>
+      <span class="label">One short story</span>
     </div>
-    <div class="story grid-body">
+    <div class="split">
       <div>
         <p>At Infin8 we built Takeoff, software to help construction estimators read drawings and price jobs.</p>
         <p>Its AI search had a mismatch inside. Left alone, it would have dropped to plain word matching, and kept reporting success.</p>
         <p>I caught it before production. Then I added an automatic test, so it can't come back.</p>
       </div>
-      <p class="story-point">Loud mistakes get fixed. Quiet ones need somebody to go and look.</p>
+      <p class="title">Loud mistakes get fixed. Quiet ones need somebody to go and look.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="questions-h">
     <div class="section-head">
-      <span class="sec-num">02</span>
       <h2 id="questions-h">Five questions I ask</h2>
-      <span class="dc-label">How I work</span>
+      <span class="label">How I work</span>
     </div>
-    <div class="questions grid-body">
+    <div class="rows">
       <article>
         <h3>Can a team build on it?</h3>
         <div>
@@ -191,135 +174,130 @@
 
   <section id="work" class="section" aria-labelledby="work-h">
     <div class="section-head">
-      <span class="sec-num">03</span>
       <h2 id="work-h">Where I've worked</h2>
-      <span class="dc-label">Since 2010</span>
+      <span class="label">Since 2010</span>
     </div>
-    <ol class="jobs grid-body" role="list">
+    <ol class="rows rows--compact">
       <li>
-        <p class="dc-meta">Mar 2026</p>
+        <p class="label">Mar 2026</p>
         <div>
-          <h3><a href="https://www.infin8it.ca/" target="_blank" rel="noopener">Infin8 Information Technologies<span class="dc-sr-only"> (opens in new tab)</span></a></h3>
-          <p class="job-title">Principal Software Engineer</p>
+          <h3><a href="https://www.infin8it.ca/" target="_blank" rel="noopener">Infin8 Information Technologies<span class="sr-only"> (opens in new tab)</span></a></h3>
+          <p class="label">Principal Software Engineer</p>
           <p>Backend and cloud platform for Takeoff: Python on AWS, Stripe billing, customers kept apart, and a gate before every production release.</p>
         </div>
       </li>
       <li>
-        <p class="dc-meta">Aug 2024 to Mar 2026</p>
+        <p class="label">Aug 2024 to Mar 2026</p>
         <div>
-          <h3><a href="https://silvercreek.ai" target="_blank" rel="noopener">Silver Creek Insights Inc.<span class="dc-sr-only"> (opens in new tab)</span></a></h3>
-          <p class="job-title">Principal Software Engineer</p>
+          <h3><a href="https://silvercreek.ai" target="_blank" rel="noopener">Silver Creek Insights Inc.<span class="sr-only"> (opens in new tab)</span></a></h3>
+          <p class="label">Principal Software Engineer</p>
           <p>On one platform, served AI models across several GPUs (vLLM, Kubernetes): about 25% lower cost and about 40% lower latency.</p>
         </div>
       </li>
       <li>
-        <p class="dc-meta">Oct 2017 to Jul 2024</p>
+        <p class="label">Oct 2017 to Jul 2024</p>
         <div>
-          <h3><a href="https://homewoodhealth.com" target="_blank" rel="noopener">Homewood Health Inc.<span class="dc-sr-only"> (opens in new tab)</span></a></h3>
-          <p class="job-title">Senior Software Engineer</p>
+          <h3><a href="https://homewoodhealth.com" target="_blank" rel="noopener">Homewood Health Inc.<span class="sr-only"> (opens in new tab)</span></a></h3>
+          <p class="label">Senior Software Engineer</p>
           <p>99.5% uptime. Rebuilt sign-in for 25,000+ users, and led the front end from AngularJS to Next.js.</p>
         </div>
       </li>
       <li>
-        <p class="dc-meta">Feb 2019 to Jun 2019</p>
+        <p class="label">Feb 2019 to Jun 2019</p>
         <div>
           <h3>Scotiabank</h3>
-          <p class="job-title">IT Consultant</p>
+          <p class="label">IT Consultant</p>
           <p>A short contract alongside Homewood. Business-critical IBM systems, upgraded with zero downtime.</p>
         </div>
       </li>
       <li>
-        <p class="dc-meta">Apr 2016 to Aug 2017</p>
+        <p class="label">Apr 2016 to Aug 2017</p>
         <div>
           <h3>Etuper Technologies Pvt. Ltd.</h3>
-          <p class="job-title">Lead Software Engineer</p>
+          <p class="label">Lead Software Engineer</p>
           <p>Standards, code review and incident handling. Production incidents went down 65%.</p>
         </div>
       </li>
       <li>
-        <p class="dc-meta">Jun 2011 to Mar 2016</p>
+        <p class="label">Jun 2011 to Mar 2016</p>
         <div>
           <h3>RM plc</h3>
-          <p class="job-title">Software Engineer</p>
+          <p class="label">Software Engineer</p>
           <p>RM Integris, a school information system.</p>
         </div>
       </li>
       <li>
-        <p class="dc-meta">Jul 2010 to Jan 2011</p>
+        <p class="label">Jul 2010 to Jan 2011</p>
         <div>
           <h3>POSibolt Solutions</h3>
-          <p class="job-title">Junior Software Engineer</p>
+          <p class="label">Junior Software Engineer</p>
           <p>Web templates, browser tests and user guides.</p>
         </div>
       </li>
       <li>
-        <p class="dc-meta">2006 to 2010</p>
+        <p class="label">2006 to 2010</p>
         <div>
           <h3>Mahatma Gandhi University</h3>
-          <p class="job-title">Bachelor of Technology, Computer Science and Engineering</p>
+          <p class="label">Bachelor of Technology, Computer Science and Engineering</p>
         </div>
       </li>
     </ol>
   </section>
 
-  <section id="stack" class="section" aria-labelledby="stack-h">
+  <section id="skills" class="section" aria-labelledby="skills-h">
     <div class="section-head">
-      <span class="sec-num">04</span>
-      <h2 id="stack-h">Skills</h2>
-      <span class="dc-label">For the search box</span>
+      <h2 id="skills-h">Skills</h2>
+      <span class="label">For the search box</span>
     </div>
-    <dl class="stack grid-body">
-      <div class="stack-row"><dt class="dc-label">AI</dt><dd>AI agents · Multi-agent orchestration · MCP · Agent guardrails · LLM platforms · LiteLLM · RAG · pgvector · Evaluation · AI cost control</dd></div>
-      <div class="stack-row"><dt class="dc-label">Code</dt><dd>Python · FastAPI · TypeScript · Node.js · React · Next.js · PostgreSQL · Stripe billing</dd></div>
-      <div class="stack-row"><dt class="dc-label">Cloud</dt><dd>AWS (Lambda, CDK, Aurora, Cognito) · GCP (Cloud Run, Pub/Sub) · Terraform · GitHub Actions · Docker · Nix</dd></div>
-      <div class="stack-row"><dt class="dc-label">Sign-in</dt><dd>OAuth 2.0 · SAML 2.0</dd></div>
+    <dl class="rows rows--compact">
+      <div><dt class="label">AI</dt><dd>AI agents · Multi-agent orchestration · MCP · Agent guardrails · LLM platforms · LiteLLM · RAG · pgvector · Evaluation · AI cost control</dd></div>
+      <div><dt class="label">Code</dt><dd>Python · FastAPI · TypeScript · Node.js · React · Next.js · PostgreSQL · Stripe billing</dd></div>
+      <div><dt class="label">Cloud</dt><dd>AWS (Lambda, CDK, Aurora, Cognito) · GCP (Cloud Run, Pub/Sub) · Terraform · GitHub Actions · Docker · Nix</dd></div>
+      <div><dt class="label">Sign-in</dt><dd>OAuth 2.0 · SAML 2.0</dd></div>
     </dl>
   </section>
 
   <section class="section" aria-labelledby="check-h">
     <div class="section-head">
-      <span class="sec-num">05</span>
       <h2 id="check-h">Now check me</h2>
-      <span class="dc-label">You can look inside</span>
+      <span class="label">You can look inside</span>
     </div>
-    <div class="cards grid-body">
+    <div class="cards">
       <div>
         <h3>40+ ways to hear "it's fine"</h3>
         <p>I keep a public list of the ways a computer can say everything went fine when it checked nothing. Each one comes with the right check.</p>
-        <a class="dc-btn" href="https://github.com/kattakath/skills/tree/main/plugins/silent-instruments" target="_blank" rel="noopener">Read the list<span class="dc-sr-only"> (opens in new tab)</span></a>
+        <a class="btn btn--sm" href="https://github.com/kattakath/skills/tree/main/plugins/silent-instruments" target="_blank" rel="noopener">Read the list<span class="sr-only"> (opens in new tab)</span></a>
       </div>
       <div>
         <h3>My own setup</h3>
         <p>One set of files rebuilds my computers the same way every time. It's public.</p>
-        <a class="dc-btn" href="https://github.com/kattakath/nix-config" target="_blank" rel="noopener">Read the files<span class="dc-sr-only"> (opens in new tab)</span></a>
+        <a class="btn btn--sm" href="https://github.com/kattakath/nix-config" target="_blank" rel="noopener">Read the files<span class="sr-only"> (opens in new tab)</span></a>
       </div>
       <div>
         <h3>A logo in 92 pieces</h3>
         <p>A client's logo came as 92 wobbly shapes. With an AI model as the critic, I got it back to 14 clean ones, and accounted for every difference left.</p>
-        <a class="dc-btn" href="/case-studies/detracing/">Read the case study</a>
+        <a class="btn btn--sm" href="/case-studies/detracing/">Read the case study</a>
       </div>
     </div>
   </section>
 
   <section id="contact" class="section" aria-labelledby="contact-h">
     <div class="section-head">
-      <span class="sec-num">06</span>
       <h2 id="contact-h">Contact</h2>
-      <span class="dc-label">Roles and consulting</span>
+      <span class="label">Roles and consulting</span>
     </div>
-    <div class="contact dc-invert grid-body">
-      <dither-field dot="2" aria-hidden="true"></dither-field>
-      <div class="contact-copy">
-        <p class="contact-title">Ask me about any number on this page.</p>
-        <p>It can be a principal or staff role. Or consulting: advice, a part-time principal, or I build it and hand it over.</p>
+    <div class="band">
+      <div>
+        <p class="title">Ask me about any number on this page.</p>
+        <p class="lead">It can be a principal or staff role. Or consulting: advice, a part-time principal, or I build it and hand it over.</p>
       </div>
-      <div class="contact-actions">
-        <a class="dc-btn dc-btn--lg dc-btn--fill" href="https://calendly.com/ismailkattakath/google-meet" target="_blank" rel="noopener">Book a call<span class="dc-sr-only"> (opens in new tab)</span></a>
-        <a class="dc-btn dc-btn--lg" href="mailto:ismail@kattakath.com">ismail@kattakath.com</a>
-        <div class="contact-row">
-          <a class="dc-btn" href="https://jsonresume.org/@ismailkattakath?theme=flat" target="_blank" rel="noopener">Resume<span class="dc-sr-only"> (opens in new tab)</span></a>
-          <a class="dc-btn" href="https://linkedin.com/in/ismailkattakath" target="_blank" rel="noopener">LinkedIn<span class="dc-sr-only"> (opens in new tab)</span></a>
-          <a class="dc-btn" href="https://github.com/ismailkattakath" target="_blank" rel="noopener">GitHub<span class="dc-sr-only"> (opens in new tab)</span></a>
+      <div class="band-actions">
+        <a class="btn btn--fill" href="https://calendly.com/ismailkattakath/google-meet" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens in new tab)</span></a>
+        <a class="btn" href="mailto:ismail@kattakath.com">ismail@kattakath.com</a>
+        <div class="btn-row">
+          <a class="btn btn--sm" href="https://jsonresume.org/@ismailkattakath?theme=flat" target="_blank" rel="noopener">Resume<span class="sr-only"> (opens in new tab)</span></a>
+          <a class="btn btn--sm" href="https://linkedin.com/in/ismailkattakath" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+          <a class="btn btn--sm" href="https://github.com/ismailkattakath" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
         </div>
       </div>
     </div>
@@ -327,17 +305,17 @@
 
 </main>
 
-<footer class="site-footer" role="contentinfo">
-  <a class="brand" href="/" aria-label="Ismail Kattakath — home">
-    <img src="/logo.svg" alt="Ismail Kattakath" width="1120" height="460">
-  </a>
-  <p class="dc-meta">Ismail Kattakath. Building software since 2010.</p>
-  <div class="footer-links">
-    <a class="dc-meta" href="https://jsonresume.org/@ismailkattakath?theme=flat" target="_blank" rel="noopener">Resume<span class="dc-sr-only"> (opens in new tab)</span></a>
-    <a class="dc-meta" href="https://linkedin.com/in/ismailkattakath" target="_blank" rel="noopener">LinkedIn<span class="dc-sr-only"> (opens in new tab)</span></a>
-    <a class="dc-meta" href="https://github.com/ismailkattakath" target="_blank" rel="noopener">GitHub<span class="dc-sr-only"> (opens in new tab)</span></a>
-  </div>
+<!-- shared:footer -->
+<footer class="site-footer">
+  <a class="brand" href="/"><img src="/logo.svg" alt="Ismail Kattakath, home" width="1120" height="460"></a>
+  <p class="label">Ismail Kattakath. Building software since 2010.</p>
+  <nav class="label" aria-label="Profiles">
+    <a href="https://jsonresume.org/@ismailkattakath?theme=flat" target="_blank" rel="noopener">Resume<span class="sr-only"> (opens in new tab)</span></a>
+    <a href="https://linkedin.com/in/ismailkattakath" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+    <a href="https://github.com/ismailkattakath" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+  </nav>
 </footer>
+<!-- /shared:footer -->
 
 </body>
 </html>
