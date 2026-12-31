@@ -22,7 +22,7 @@ static server, for example `python3 -m http.server`.
 | `case-studies/` | One directory per case study |
 | `404.html` | Served by Pages for any missing path |
 | `styles.css` | The design system and all of the site's CSS: tokens, elements, components |
-| `site.js` | Two small extras. Every page, its menu included, works without it |
+| `site.js` | The header's hide and return on scroll, and two menu closings. Every page works without it |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | Crawler files. `sitemap.xml`'s `lastmod` is edited by hand |
 
 ### Design system
