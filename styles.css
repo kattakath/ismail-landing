@@ -58,7 +58,7 @@
     --weight-medium: 500;
     --weight-bold: 700;
     --weight-heavy: 800;
-    --leading-tight: 1.1;
+    --leading-tight: 1.05;
     --leading-snug: 1.35;
     --leading-body: 1.5;
     --tracking-tight: -0.02em;
@@ -356,13 +356,13 @@
   }
   .hero h1 {
     max-width: 24ch;
-    margin: var(--space-3) 0 var(--space-fluid-sm);
+    margin: var(--space-3) 0 var(--space-6);
   }
   .hero h1 span {
     display: block;
   }
   .hero .btn-row {
-    margin-top: var(--space-fluid-md);
+    margin-top: var(--space-8);
   }
   .hero-role {
     font-size: var(--text-lg);
@@ -416,7 +416,7 @@
       --u: calc(min(54vw, 940px) / 520);
       --sun-ring: 71vw;
       --amber-ring: 83vw;
-      padding-bottom: calc(68 * var(--u) + var(--space-fluid-md));
+      padding-bottom: calc(68 * var(--u) + var(--space-fluid-sm));
     }
     /* the copy ends where the crew begins, and the note before the first shovel */
     .hero--picture .hero-copy {
