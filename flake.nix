@@ -60,8 +60,10 @@
             links =
               check "links" [ pkgs.lychee ]
                 ''SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt lychee --offline --no-progress --root-dir "$PWD" --index-files index.html --include-fragments .'';
-            # CSS and JS lint: recommended rules, warnings included.
-            lint = check "lint" [ pkgs.biome ] "biome lint --error-on-warnings .";
+            # HTML, CSS and JS lint, accessibility rules and warnings included.
+            lint = check "lint" [
+              pkgs.biome
+            ] "biome lint --error-on-warnings $(find . -name '*.html') *.css *.js";
             # One head, header and footer on every page.
             shared = check "shared" [ pkgs.python3 ] "python3 scripts/shared.py --check";
           };

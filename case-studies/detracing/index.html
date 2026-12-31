@@ -201,22 +201,20 @@
       <span class="label">Results</span>
     </div>
     <div class="article">
-      <div class="table-wrap" role="region" aria-labelledby="ledger-caption" tabindex="0">
-        <table>
-          <caption id="ledger-caption">Before (traced) vs after (parametric)</caption>
-          <thead>
-            <tr><th scope="col">Dimension</th><th scope="col">Before (traced)</th><th scope="col">After (parametric)</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Geometry</th><td>92 segments, 6-decimal soup</td><td>14 primitives, 15 constants</td></tr>
-            <tr><th scope="row">Symmetry</th><td>uncontrolled</td><td>0.0000u mirror deviation, by construction</td></tr>
-            <tr><th scope="row">Stroke</th><td>30–37u wandering</td><td>36u uniform, letters included</td></tr>
-            <tr><th scope="row">Theming</th><td>hardcoded fills</td><td>one input: currentColor</td></tr>
-            <tr><th scope="row">Motion</th><td>none</td><td>4s sealed loop, 4 equations</td></tr>
-            <tr><th scope="row">Residual vs source</th><td>—</td><td>1.5%, fully enumerated &amp; intentional</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <table>
+        <caption>Before (traced) vs after (parametric)</caption>
+        <thead>
+          <tr><th scope="col">Dimension</th><th scope="col">Before (traced)</th><th scope="col">After (parametric)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Geometry</th><td>92 segments, 6-decimal soup</td><td>14 primitives, 15 constants</td></tr>
+          <tr><th scope="row">Symmetry</th><td>uncontrolled</td><td>0.0000u mirror deviation, by construction</td></tr>
+          <tr><th scope="row">Stroke</th><td>30–37u wandering</td><td>36u uniform, letters included</td></tr>
+          <tr><th scope="row">Theming</th><td>hardcoded fills</td><td>one input: currentColor</td></tr>
+          <tr><th scope="row">Motion</th><td>none</td><td>4s sealed loop, 4 equations</td></tr>
+          <tr><th scope="row">Residual vs source</th><td>—</td><td>1.5%, fully enumerated &amp; intentional</td></tr>
+        </tbody>
+      </table>
       <p>Method framing, honestly calibrated: this is human-in-the-loop iterative refinement with closed-form fits and an AI vision critic — one documented execution of a method, not a theory. The execution trace, assets, and per-frame data are available on request.</p>
     </div>
   </section>

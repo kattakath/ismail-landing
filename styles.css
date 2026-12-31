@@ -551,7 +551,7 @@
   .article > * + * {
     margin-top: var(--space-5);
   }
-  .article :is(pre, figure img, .table-wrap) {
+  .article :is(pre, figure img, table) {
     border: var(--rule) solid var(--fg);
   }
   .article pre {
@@ -595,18 +595,16 @@
   .legend li:nth-child(4) {
     --swatch: #f2c879;
   }
-  .table-wrap {
-    overflow-x: auto;
-  }
   table {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
   }
   caption,
   th,
   td {
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-3);
     text-align: left;
     vertical-align: top;
   }
