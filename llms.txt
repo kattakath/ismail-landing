@@ -9,4 +9,4 @@
 
 - [Ismail Kattakath](https://ismail.kattakath.com/): one short story, the five questions he asks, career, skills, public work and contact
 - [De-tracing case study](https://ismail.kattakath.com/case-studies/detracing/): an analysis-by-synthesis loop with an AI vision critic rebuilt an auto-traced logo from 92 segments into 14 primitives, residual 1.5%
-- [Resume](https://ismail.kattakath.com/resume/): the full resume. The page is drawn by a script; the same resume as plain data is at https://gist.githubusercontent.com/ismailkattakath/5fc44006a632f8466f09b61749129a88/raw/resume.json
+- [Resume](https://jsonresume.org/@ismailkattakath?theme=flat): the full resume, drawn from his JSON Resume file
