@@ -299,8 +299,8 @@ p {
   padding-bottom: calc(68 * var(--u) + clamp(var(--s6), 2.6vw, var(--s10)));
   color: var(--line);
   background:
-    linear-gradient(to top, var(--grass) calc(66 * var(--u)), var(--line) calc(66 * var(--u)),
-      var(--line) calc(70.5 * var(--u)), transparent calc(70.5 * var(--u))),
+    linear-gradient(to top, var(--grass) calc(65.75 * var(--u)), var(--line) calc(65.75 * var(--u)),
+      var(--line) calc(70.25 * var(--u)), transparent calc(70.25 * var(--u))),
     radial-gradient(circle at right calc(218 * var(--u)) bottom calc(108 * var(--u)),
       var(--sky-sun) calc(112 * var(--u)), var(--sky-pale) calc(112 * var(--u) + 1px),
       var(--sky-pale) calc(196 * var(--u)), var(--sky-yellow) calc(196 * var(--u) + 1px),
