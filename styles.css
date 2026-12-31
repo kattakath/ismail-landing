@@ -274,21 +274,155 @@ p {
   font-size: 17px;
   line-height: 1.5;
 }
-/* the framed picture and the hero's buttons share one line (--rule-loud). The buttons
-   give the extra 2px back from their padding, so their size does not change. */
-.hero-media {
-  min-width: 0;
-  align-self: center;
-  border: var(--rule-loud) solid currentColor;
+
+/* ---------- hero, morning: the home page's yellow top ----------
+   The same picture as the LinkedIn wall. Roboto only. The sky is five hard-edged rings
+   around the sun, the ground is one band, and hero-morning.svg holds the crew. All three
+   hang on --u, one unit of the drawing (520 x 460), so they stay in register. */
+.morning {
+  --sky-sun: #fffbe9;
+  --sky-pale: #ffe68a;
+  --sky-yellow: #ffd23f;
+  --sky-amber: #ffb552;
+  --sky-deep: #ff9a62;
+  --grass: #2bb3a0;
+  --line: #1d1b2e;
+  --u: calc(min(54vw, 940px) / 520);
 }
-.hero-media img {
-  display: block;
-  width: 100%;
+.hero--morning {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--header-size));
+  padding-top: calc(var(--header-size) + clamp(var(--s6), 3vw, var(--s12)));
+  /* the ground band (68 units), then air above it */
+  padding-bottom: calc(68 * var(--u) + clamp(var(--s6), 2.6vw, var(--s10)));
+  color: var(--line);
+  background:
+    linear-gradient(to top, var(--grass) calc(66 * var(--u)), var(--line) calc(66 * var(--u)),
+      var(--line) calc(70.5 * var(--u)), transparent calc(70.5 * var(--u))),
+    radial-gradient(circle at right calc(218 * var(--u)) bottom calc(108 * var(--u)),
+      var(--sky-sun) calc(112 * var(--u)), var(--sky-pale) calc(112 * var(--u) + 1px),
+      var(--sky-pale) calc(196 * var(--u)), var(--sky-yellow) calc(196 * var(--u) + 1px),
+      var(--sky-yellow) var(--ring-yellow), var(--sky-amber) calc(var(--ring-yellow) + 1px),
+      var(--sky-amber) var(--ring-amber), var(--sky-deep) calc(var(--ring-amber) + 1px));
+  --ring-yellow: 71vw;
+  --ring-amber: 83vw;
+}
+.hero--morning .hero-col {
+  position: relative;
+  z-index: 1;
+  max-width: calc(100vw - 2 * var(--pad-x) - 350 * var(--u));
+}
+.hero-scene {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(520 * var(--u));
   height: auto;
 }
-.hero--picture .dc-btn {
+.hero-role {
+  font-size: clamp(18px, 1.9vw, 27px);
+  font-weight: 700;
+}
+.hero--morning .hero-title {
+  margin: var(--s3) 0 clamp(var(--s4), 2vw, var(--s6));
+  font-size: clamp(38px, 5.4vw, 92px);
+  font-weight: 800;
+  line-height: 1.04;
+}
+/* one line for each half of the sentence */
+.hero--morning .hero-title span {
+  display: block;
+}
+.hero--morning .hero-lead {
+  font-weight: 400;
+}
+/* stops short of the first robot's shovel */
+.hero--morning .hero-note {
+  max-width: min(40ch, calc(100vw - 2 * var(--pad-x) - 460 * var(--u)));
+}
+/* one 4px line for both buttons, in the drawing's ink */
+.morning .dc-btn--lg,
+.morning .nav-cta {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.hero--morning .dc-btn {
   padding: var(--s4) 26px;
-  border-width: var(--rule-loud);
+  font-size: clamp(18px, 1.5vw, 21px);
+  border: var(--rule-loud) solid var(--line);
+  background: transparent;
+  color: var(--line);
+}
+.hero--morning .dc-btn--fill,
+.hero--morning .dc-btn:hover,
+.hero--morning .dc-btn:focus-visible {
+  background: var(--line);
+  color: var(--ground);
+}
+.hero--morning .dc-btn--fill:hover,
+.hero--morning .dc-btn--fill:focus-visible {
+  background: var(--ground);
+  color: var(--line);
+}
+
+/* the header stands on the sky; once the page scrolls (or without JS) it turns solid */
+.morning .site-header {
+  background: var(--sky-yellow);
+  color: var(--line);
+  border-bottom: var(--rule-loud) solid var(--line);
+}
+.js .morning .site-header:not([data-scrolled]):not([data-nav-open]) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.morning .site-header .brand img {
+  filter: none;
+}
+.morning .site-header :focus-visible {
+  outline-color: var(--line);
+}
+.morning .nav a {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.morning .nav a.nav-cta,
+.morning .nav-toggle {
+  background: transparent;
+  color: var(--line);
+  border: var(--rule-loud) solid var(--line);
+}
+.morning .nav-toggle {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.morning .nav a:hover,
+.morning .nav a:focus-visible,
+.morning .nav-toggle:hover,
+.morning .nav-toggle:focus-visible {
+  background: var(--line);
+  color: var(--ground);
+}
+.morning .site-header .brand:hover,
+.morning .site-header .brand:focus-visible {
+  background: none;
+}
+.morning .stat-num {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.morning .stat-label {
+  font-size: clamp(16px, 1.5vw, 20px);
 }
 
 /* ---------- stat band: rules, no boxes ---------- */
@@ -592,6 +726,25 @@ p {
     margin-top: var(--s4);
     border: var(--rule-base) solid var(--ground);
   }
+}
+
+/* ---- the morning top on a phone: words first, the crew under them ---- */
+@media (max-width: 759.98px) {
+  .morning { --u: calc(min(100vw, 560px) / 520); }
+  .hero--morning {
+    padding-bottom: calc(446 * var(--u));
+    --ring-yellow: calc(700 * var(--u));
+    --ring-amber: calc(840 * var(--u));
+  }
+  .hero--morning .hero-col,
+  .hero--morning .hero-note { max-width: none; }
+  .hero--morning .hero-title { font-size: clamp(29px, 9.3vw, 64px); }
+  .js .morning #primary-nav {
+    background: var(--sky-yellow);
+    border-bottom: var(--rule-loud) solid var(--line);
+  }
+  .js .morning #primary-nav a { font-size: 18px; border-bottom-color: var(--line); }
+  .js .morning #primary-nav a.nav-cta { border: var(--rule-loud) solid var(--line); }
 }
 
 /* ---- Motion: the section rule grows on entry (rule growth, 240ms linear — the

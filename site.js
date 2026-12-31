@@ -36,6 +36,13 @@
     window.addEventListener("resize", debounce(syncHeaderHeight, 150));
     window.addEventListener("load", syncHeaderHeight);
 
+    /* ---- The home page's header is clear over the sky and solid once scrolled ---- */
+    if (header && doc.body.classList.contains("morning")) {
+      var markScrolled = function () { header.toggleAttribute("data-scrolled", window.scrollY > 8); };
+      markScrolled();
+      window.addEventListener("scroll", markScrolled, { passive: true });
+    }
+
     /* ---- Mobile nav disclosure ---- */
     if (toggle && nav && header) {
       toggle.removeAttribute("hidden");
