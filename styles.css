@@ -88,8 +88,9 @@
     --rule-thick: 4px;
     --focus: 3px;
 
-    /* sizes */
+    /* sizes and motion */
     --target: 44px;
+    --slide: 240ms;
     --header-height: clamp(80px, 60px + 6vw, 136px);
   }
 
@@ -293,7 +294,8 @@
     gap: var(--space-3);
   }
 
-  /* ---------- header: clear at the top of a page, yellow once it scrolls (site.js) ---------- */
+  /* ---------- header: clear at the top of a page; slides away on the way down, back in yellow
+     on the way up (site.js). It stays while its menu is open or the keyboard is in it. ---------- */
   .site-header {
     position: sticky;
     top: 0;
@@ -310,6 +312,21 @@
   .site-header[data-at-top]:not(:has(:popover-open)) {
     border-color: transparent;
     background: transparent;
+  }
+  .site-header[data-hidden]:not(:has(:popover-open, :focus-visible)) {
+    transform: translateY(-100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header {
+      transition: transform var(--slide);
+    }
+    /* leaving the top, it turns yellow only once it is out of sight */
+    .site-header[data-hidden] {
+      transition:
+        transform var(--slide),
+        background-color 0s var(--slide),
+        border-color 0s var(--slide);
+    }
   }
   .brand {
     flex-shrink: 0;
