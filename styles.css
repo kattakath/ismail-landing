@@ -3,9 +3,11 @@
    Laws
    1. One typeface: Roboto, four weights. Sentence case. Code alone is monospaced.
    2. One ink on paper. Yellow opens a page, ink closes it, the other colours stay in the sky.
-   3. Rules, not boxes: 1px between items, 2px around content, 4px for sections and buttons.
-      No radius, no shadow, no gradient that blends.
-   4. Every size, gap and colour below is a token. Two breakpoints: 760px and 900px.
+   3. Rules, not boxes. 1px inside a compact list or a table, 2px between blocks and around
+      content, 4px on a section head and a button. No radius, no shadow, no blended gradient.
+   4. Colours, sizes, gaps and rules are tokens. The literals left are em details inside one
+      element, the hero drawing's geometry and one chart's data colours.
+   5. Two breakpoints: 760px and 900px. Every rule outside them is the phone layout.
 
    Layers: tokens, then elements, then components. HTML elements carry the type, so a
    component only adds layout. A surface sets --fg and --on-fg; what sits on it follows. */
@@ -48,21 +50,24 @@
     /* type */
     --font-sans: Roboto, "Roboto Fallback", Helvetica, Arial, sans-serif;
     --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --text-xs: 15px;
-    --text-sm: 16px;
-    --text-md: clamp(17px, 1.5vw, 20px);
-    --text-lg: clamp(20px, 2vw, 28px);
-    --text-xl: clamp(30px, 4.2vw, 54px);
-    --text-2xl: clamp(29px, 9.3vw, 64px);
+    --text-xs: 0.9375rem;
+    --text-sm: 1rem;
+    --text-md: clamp(1.0625rem, 1.5vw, 1.25rem);
+    --text-lg: clamp(1.25rem, 2vw, 1.75rem);
+    --text-xl: clamp(1.875rem, 4.2vw, 3.375rem);
+    --text-2xl: clamp(1.8125rem, 9.3vw, 4rem);
     --weight-regular: 400;
     --weight-medium: 500;
     --weight-bold: 700;
     --weight-heavy: 800;
     --leading-tight: 1.05;
     --leading-snug: 1.35;
+    --leading-code: 1.25;
     --leading-body: 1.5;
     --tracking-tight: -0.02em;
     --measure: 66ch;
+    --measure-lead: 34ch;
+    --measure-title: 24ch;
 
     /* space: --space-N is N x 4px; the fluid steps are for page layout */
     --space-1: 4px;
@@ -90,7 +95,7 @@
 
   @media (width >= 760px) {
     :root {
-      --text-2xl: clamp(38px, 5.4vw, 92px);
+      --text-2xl: clamp(2.375rem, 5.4vw, 5.75rem);
     }
   }
 }
@@ -103,6 +108,7 @@
   }
   html {
     scroll-padding-top: var(--header-height);
+    -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -134,7 +140,8 @@
   }
   h1,
   h2,
-  h3 {
+  h3,
+  .title {
     font-weight: var(--weight-bold);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-tight);
@@ -144,7 +151,8 @@
     font-size: var(--text-2xl);
     font-weight: var(--weight-heavy);
   }
-  h2 {
+  h2,
+  .title {
     font-size: var(--text-xl);
   }
   h3 {
@@ -176,6 +184,34 @@
     color: var(--on-fg);
     text-decoration: none;
   }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+  caption,
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+    vertical-align: top;
+  }
+  tbody tr + tr {
+    border-top: var(--rule-thin) solid var(--fg);
+  }
+  thead {
+    border-block: var(--rule) solid var(--fg);
+  }
+  tbody th {
+    font-weight: var(--weight-regular);
+  }
+  td:last-child {
+    font-weight: var(--weight-bold);
+  }
+  sup {
+    line-height: 0;
+  }
   code {
     font-family: var(--font-code);
     font-size: 0.92em;
@@ -191,13 +227,6 @@
   .lead {
     font-size: var(--text-lg);
     line-height: var(--leading-snug);
-  }
-  .title {
-    font-size: var(--text-xl);
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-tight);
-    text-wrap: balance;
   }
   .label {
     font-size: var(--text-xs);
@@ -282,25 +311,42 @@
     border-color: transparent;
     background: transparent;
   }
+  .brand {
+    flex-shrink: 0;
+  }
   .brand:is(:hover, :focus-visible) {
     background: none;
+  }
+  @media (forced-colors: active) {
+    .brand img {
+      background: var(--color-paper);
+      forced-color-adjust: none;
+    }
   }
   .brand img {
     width: auto;
     height: calc(var(--header-height) / 2);
   }
-  /* one nav: a row on a laptop, a popover on a phone. The browser runs the popover. */
+  /* one nav: a row on a laptop, a popover on a phone. The browser runs the popover; one that
+     has none shows the row instead, and it scrolls. */
   .nav {
     position: static;
     display: flex;
     align-items: center;
     gap: var(--space-fluid-sm);
     width: auto;
+    min-width: 0;
     margin: 0;
     padding: 0;
+    overflow-x: auto;
     border: 0;
     background: none;
     color: inherit;
+  }
+  @media (width >= 760px) {
+    .nav {
+      overflow: visible;
+    }
   }
   .nav :where(a:not(.btn)) {
     display: inline-flex;
@@ -331,6 +377,7 @@
         flex-direction: column;
         align-items: stretch;
         gap: 0;
+        max-height: calc(100dvh - var(--header-height));
         padding: var(--space-2) var(--gutter) var(--space-4);
         border-bottom: var(--rule-thick) solid var(--fg);
         background: var(--color-sun);
@@ -355,7 +402,7 @@
     background: var(--color-sun);
   }
   .hero h1 {
-    max-width: 24ch;
+    max-width: var(--measure-title);
     margin: var(--space-3) 0 var(--space-6);
   }
   .hero h1 span {
@@ -400,7 +447,7 @@
       );
   }
   .hero--picture .lead {
-    max-width: 34ch;
+    max-width: var(--measure-lead);
   }
   .hero-copy {
     position: relative;
@@ -423,7 +470,7 @@
       max-width: calc(100vw - 2 * var(--gutter) - 350 * var(--u));
     }
     .hero--picture .hero-note {
-      max-width: min(40ch, calc(100vw - 2 * var(--gutter) - 460 * var(--u)));
+      max-width: min(var(--measure-lead), calc(100vw - 2 * var(--gutter) - 460 * var(--u)));
     }
   }
 
@@ -555,9 +602,13 @@
     border: var(--rule) solid var(--fg);
   }
   .article pre {
-    overflow-x: auto;
     padding: var(--space-4);
-    font: var(--weight-regular) var(--text-xs) / 1.25 var(--font-code);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font: var(--weight-regular) var(--text-xs) / var(--leading-code) var(--font-code);
+  }
+  .article .diagram {
+    white-space: pre;
   }
   .article figure img {
     width: 100%;
@@ -579,7 +630,11 @@
     width: var(--space-3);
     height: var(--space-3);
     margin-right: var(--space-2);
+    border: var(--rule-thin) solid var(--fg);
     background: var(--swatch);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    forced-color-adjust: none;
     content: "";
   }
   /* the drift map's own colours: data, not design */
@@ -594,32 +649,6 @@
   }
   .legend li:nth-child(4) {
     --swatch: #f2c879;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--text-sm);
-    overflow-wrap: anywhere;
-  }
-  caption,
-  th,
-  td {
-    padding: var(--space-2) var(--space-3);
-    text-align: left;
-    vertical-align: top;
-  }
-  thead,
-  tbody tr + tr {
-    border-top: var(--rule-thin) solid var(--fg);
-  }
-  thead {
-    border-block: var(--rule) solid var(--fg);
-  }
-  tbody th {
-    font-weight: var(--weight-regular);
-  }
-  td:last-child {
-    font-weight: var(--weight-bold);
   }
 
   /* ---------- footer ---------- */
@@ -653,6 +682,7 @@
     }
     .hero,
     .band {
+      -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
   }

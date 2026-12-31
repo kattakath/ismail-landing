@@ -29,8 +29,8 @@ static server, for example `python3 -m http.server`.
 
 [`styles.css`](styles.css) opens with its laws. The rest follows from three rules:
 
-- Every colour, size, gap and rule weight is a token in the `tokens` layer. Nothing below it
-  holds a raw value, except the hero drawing's geometry and one chart's data colours.
+- Every colour, size, gap and rule weight is a token in the `tokens` layer. The few literals
+  below it are listed in law 4.
 - HTML elements carry the type. A component adds layout, so a new page starts as plain HTML.
 - A surface sets `--fg` and `--on-fg`. Text, rules, links, buttons and focus rings follow.
 
@@ -45,7 +45,7 @@ comments. Edit them in `index.html`, then run `nix run .#sync-shared`. CI fails 
 ## Contributing
 
 Open an issue or a pull request. `nix flake check` runs every check: valid HTML and
-SVG, local links, CSS and JS lint, the shared blocks and formatting. CI runs the same in
+SVG, local links, HTML, CSS and JS lint, the shared blocks and formatting. CI runs the same in
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml), plus a secrets scan, behind one
 required check, `gate`.
 

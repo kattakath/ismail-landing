@@ -56,10 +56,10 @@
             html = check "html" [
               pkgs.validator-nu
             ] "vnu --Werror --skip-non-html . && vnu --Werror --svg $(find . -name '*.svg')";
-            # Every local link, asset and #fragment resolves; offline, so no other site can fail it.
+            # Every local link, asset, #fragment and share picture resolves; offline, so no other site can fail it.
             links =
               check "links" [ pkgs.lychee ]
-                ''SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt lychee --offline --no-progress --root-dir "$PWD" --index-files index.html --include-fragments .'';
+                ''SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt lychee --offline --no-progress --root-dir "$PWD" --index-files index.html --include-fragments . && for p in $(grep -rhoP 'og:image" content="https://ismail.kattakath.com\K[^"]+' --include='*.html' .); do test -f ".$p" || exit 1; done'';
             # HTML, CSS and JS lint, accessibility rules and warnings included.
             lint = check "lint" [
               pkgs.biome

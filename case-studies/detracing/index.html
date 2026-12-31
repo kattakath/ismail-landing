@@ -55,7 +55,7 @@
   <button class="btn btn--sm nav-toggle" type="button" popovertarget="nav">Menu</button>
   <nav id="nav" class="nav" aria-label="Primary" popover>
     <a href="/#work">Work</a>
-    <a href="/#skills">Skills</a>
+    <a href="/#stack">Skills</a>
     <a href="https://jsonresume.org/@ismailkattakath?theme=flat" target="_blank" rel="noopener">Resume<span class="sr-only"> (opens in new tab)</span></a>
     <a href="/#contact">Contact</a>
     <a class="btn btn--sm" href="https://calendly.com/ismailkattakath/google-meet" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens in new tab)</span></a>
@@ -113,7 +113,8 @@
     </div>
     <div class="article">
       <p>The method hypothesizes a parametric model, renders it, compares against the source raster, and lets the residual drive the next update. Three properties distinguish it from gradient-based vectorization (DiffVG-class methods): fits are closed-form, so the output is interpretable constants rather than Bézier soup; model <em>selection</em> happens inside the loop — a hypothesis can be rejected and replaced, not merely tuned; and the critic is perceptual, catching failures that pixel metrics structurally cannot.</p>
-      <pre>        ┌──────────────┐
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls on a phone, so the keyboard has to reach it -->
+      <pre class="diagram" role="img" tabindex="0" aria-label="The loop: measure the reference, fit and solve, synthesize, rasterize, diff, then the critic, and back to measuring.">        ┌──────────────┐
         │ raster ref R*│◄─────────────┐
         └──────┬───────┘              │
                ▼                      │
@@ -219,7 +220,7 @@
     </div>
   </section>
 
-  <section id="contact" class="section" aria-labelledby="cs-hire-h">
+  <section class="section" aria-labelledby="cs-hire-h">
     <div class="band">
       <div>
         <p class="label">Hire this rigor</p>
