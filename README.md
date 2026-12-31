@@ -21,31 +21,33 @@ static server, for example `python3 -m http.server`.
 | `index.html` | The landing page |
 | `case-studies/` | One directory per case study |
 | `404.html` | Served by Pages for any missing path |
-| `vendor/duochrome-<version>.css` | The Duochrome design system, vendored verbatim |
-| `styles.css` | Fonts and page components only, loaded after the design system |
-| `site.js`, `dither-1bit.js` | Progressive enhancement: the page reads fine without them |
+| `styles.css` | The design system and all of the site's CSS: tokens, elements, components |
+| `site.js` | Two small extras. Every page, its menu included, works without it |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | Crawler files. `sitemap.xml`'s `lastmod` is edited by hand |
 
-### Bump the design system
+### Design system
 
-The vendored file is a byte-exact copy of `duochrome.css` at one tagged release. Page-specific
-rules never go in it. `vendor/duochrome.sha256` records its checksum, and CI fails if the two
-disagree.
+[`styles.css`](styles.css) opens with its laws. The rest follows from three rules:
 
-1. Copy the new tag's `duochrome.css` to `vendor/duochrome-<version>.css`.
-2. Update the `<link>` on every page.
-3. Rewrite `vendor/duochrome.sha256` with `sha256sum`.
+- Every colour, size, gap and rule weight is a token in the `tokens` layer. The few literals
+  below it are listed in law 4.
+- HTML elements carry the type. A component adds layout, so a new page starts as plain HTML.
+- A surface sets `--fg` and `--on-fg`. Text, rules, links, buttons and focus rings follow.
 
-### Bust the cache
+Page parts: `hero`, then any number of `section`s, each with a `section-head` and one of
+`stats`, `split`, `rows`, `cards` or `article`, then a `band` to close.
 
-Every page loads its CSS and JS with the same `?v=YYYYMMDDx` token. When a stylesheet or
-script changes, bump the token on all pages together.
+### Shared blocks
+
+The head assets, header and footer are the same on every page, between `<!-- shared:NAME -->`
+comments. Edit them in `index.html`, then run `nix run .#sync-shared`. CI fails on a drift.
 
 ## Contributing
 
-Open an issue or a pull request. One required check, `gate`, collects the jobs in
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml): secrets, local links, SVG validity,
-the design-system checksum and the flake checks.
+Open an issue or a pull request. `nix flake check` runs every check: valid HTML and
+SVG, local links, HTML, CSS and JS lint, the shared blocks and formatting. CI runs the same in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml), plus a secrets scan, behind one
+required check, `gate`.
 
 ## License
 
