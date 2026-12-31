@@ -1,0 +1,34 @@
+{
+  "name": "jsonresume-theme-kattakath",
+  "version": "1.0.0",
+  "description": "A one-column JSON Resume theme: every schema field, clean printing, no dependencies",
+  "license": "MIT AND OFL-1.1",
+  "author": "Ismail Kattakath",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ismailkattakath/agentic-jobseek.git",
+    "directory": "theme/web"
+  },
+  "keywords": [
+    "jsonresume",
+    "jsonresume-theme",
+    "resume",
+    "cv",
+    "theme"
+  ],
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "text.js",
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "prepack": "node build.mjs && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

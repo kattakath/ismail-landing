@@ -20,9 +20,10 @@ static server, for example `python3 -m http.server`.
 | --- | --- |
 | `index.html` | The landing page |
 | `case-studies/` | One directory per case study |
+| `resume/` | The resume. `resume.js` reads [the Gist](https://gist.github.com/ismailkattakath/5fc44006a632f8466f09b61749129a88) on every visit and draws it with `theme/` |
 | `404.html` | Served by Pages for any missing path |
 | `styles.css` | The design system and all of the site's CSS: tokens, elements, components |
-| `site.js` | The header's hide and return on scroll, and two menu closings. Every page works without it |
+| `site.js` | The header's hide and return on scroll, and two menu closings. Every page it is on works without it |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | Crawler files. `sitemap.xml`'s `lastmod` is edited by hand |
 
 ### Design system
@@ -39,8 +40,15 @@ Page parts: `hero`, then any number of `section`s, each with a `section-head` an
 
 ### Shared blocks
 
-The head assets, header and footer are the same on every page, between `<!-- shared:NAME -->`
+The head assets, header and footer are the same on every page but the resume, between `<!-- shared:NAME -->`
 comments. Edit them in `index.html`, then run `nix run .#sync-shared`. CI fails on a drift.
+
+### Resume
+
+Edit the Gist and the page follows, a few minutes later. The look comes from `resume/theme/`, a copy
+of the theme in [agentic-jobseek](https://github.com/ismailkattakath/agentic-jobseek/tree/main/theme/web).
+Don't edit the copy: change the theme there, then run `nix run .#sync-theme` here. If the Gist can't
+be read, the page links to the same resume on jsonresume.org.
 
 ## Contributing
 
