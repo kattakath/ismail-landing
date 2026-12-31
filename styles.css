@@ -269,6 +269,11 @@ p {
   gap: var(--s3);
   flex-wrap: wrap;
 }
+.hero-note {
+  margin-top: var(--s6);
+  font-size: 17px;
+  line-height: 1.5;
+}
 /* the framed picture and the hero's buttons share one line (--rule-loud). The buttons
    give the extra 2px back from their padding, so their size does not change. */
 .hero-media {
@@ -314,244 +319,101 @@ p {
   line-height: 1.5;
 }
 
-/* ---------- mandates: three ruled columns ---------- */
-.mandates {
+/* ---------- story: the account beside its point ---------- */
+.story {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--s8) var(--gap);
-  list-style: none;
-  margin-bottom: 0;
-  padding: 0;
+  align-items: start;
 }
-.mandate {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s4);
-  border-top: var(--rule-base) solid currentColor;
-  padding-top: var(--s4);
+.story p,
+.questions p {
+  max-width: 62ch;
 }
-.mandate h3 {
-  margin: 0;
-  font-size: clamp(22px, 2.2vw, 30px);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-.mandate p {
+.story p,
+.questions p,
+.cards p {
   font-size: clamp(17px, 1.5vw, 19px);
   line-height: 1.55;
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2);
-  margin-top: auto;
+.story p + p,
+.questions p + p {
+  margin-top: var(--s3);
 }
-
-/* ---------- selected work: key column (numbers) + body column (prose) ---------- */
-.work {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s5) var(--gap);
-  border-top: var(--rule-base) solid currentColor;
-  padding: var(--s6) 0 var(--s8);
-}
-.work:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-.work-key,
-.work-body {
-  min-width: 0;
-}
-.work-tags {
-  display: flex;
-  gap: var(--s3);
-  align-items: center;
-  flex-wrap: wrap;
-}
-.work-key .dc-btn--text {
-  margin-top: var(--s2);
-}
-.key-rows {
-  margin: var(--s4) 0 0;
-}
-.key-row {
-  display: grid;
-  grid-template-columns: 7.5em 1fr; /* one numeral column across every row */
-  gap: var(--s4);
-  align-items: baseline;
-  border-top: var(--rule-hair) solid currentColor;
-  padding: var(--s3) 0;
-}
-.key-row dt {
-  font-size: clamp(20px, 2vw, 26px);
-  white-space: nowrap;
-}
-.key-row dd {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.45;
-}
-.work-body h3 {
-  margin: 0 0 var(--s3);
-  font-size: clamp(24px, 2.8vw, 38px);
+.story .story-point {
+  font-size: clamp(28px, 3.4vw, 46px);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.work-body > p {
-  font-size: clamp(17px, 1.5vw, 20px);
-  line-height: 1.5;
-}
-.facts {
-  list-style: none;
-  margin: var(--s4) 0 0;
-  padding: 0;
-}
-.facts li {
-  border-top: var(--rule-hair) solid currentColor;
-  padding: var(--s3) 0;
-  font-size: clamp(16px, 1.4vw, 18px);
-  line-height: 1.5;
-}
-.more > summary {
-  cursor: pointer;
-  border-top: var(--rule-hair) solid currentColor;
-  padding: var(--s3) 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  list-style: none;
-}
-.more > summary::-webkit-details-marker {
-  display: none;
-}
-.more > summary::before {
-  content: "+ ";
-}
-.more[open] > summary::before {
-  content: "\2212  ";
-}
-.more .facts {
-  margin-top: 0;
-}
 
-/* ---------- how I work: three ruled columns ---------- */
-.principles {
+/* ---------- questions: question column + answer column ---------- */
+.questions article {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--s8) var(--gap);
-}
-.principles > div {
+  gap: var(--s2) var(--gap);
   border-top: var(--rule-base) solid currentColor;
-  padding-top: var(--s4);
+  padding: var(--s5) 0;
 }
-.principles h3 {
-  margin: 0 0 var(--s3);
+.questions article:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.questions h3,
+.cards h3 {
+  margin: 0;
   font-size: clamp(22px, 2.2vw, 28px);
   font-weight: 700;
   line-height: 1.14;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.principles p {
-  font-size: clamp(17px, 1.5vw, 19px);
-  line-height: 1.55;
-}
 
-/* ---------- career timeline (proportional bars) ----------
-   The ONLY mark per row is the tenure bar: its position = when, its length = how long.
-   site.js computes --from/--w/--dur against today; the inline values are the fallback. */
-.timeline {
-  --tl-label: clamp(150px, 30%, 240px);
-  --tl-gap: clamp(var(--s3), 1.8vw, var(--s6));
-}
-.tl-list {
+/* ---------- jobs: date column + role column ---------- */
+.jobs {
   list-style: none;
-  margin: 0;
+  margin-bottom: 0;
   padding: 0;
   border-bottom: var(--rule-base) solid currentColor;
 }
-.tl-axis {
-  position: relative;
-  margin-left: calc(var(--tl-label) + var(--tl-gap));
-  height: var(--s6);
-  border-bottom: var(--rule-base) solid currentColor;
-}
-.tl-axis span {
-  position: absolute;
-  top: 0;
-  left: calc(var(--p) * 1%);
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-}
-.tl-axis span:first-child {
-  transform: none;
-}
-.tl-axis .tl-now {
-  transform: translateX(-100%);
-}
-.tl-row {
+.jobs li {
   display: grid;
-  grid-template-columns: var(--tl-label) 1fr;
-  gap: var(--tl-gap);
-  align-items: center;
-  padding: var(--s3) 0;
+  grid-template-columns: 1fr;
+  gap: var(--s1) var(--gap);
   border-top: var(--rule-hair) solid currentColor;
+  padding: var(--s4) 0;
 }
-.tl-row:first-child {
-  border-top: 0;
+.jobs h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
 }
-.tl-who {
-  min-width: 0;
+.jobs h3 a {
+  text-decoration-thickness: 1px;
 }
-.tl-org {
-  display: block;
-  font-size: clamp(15px, 1.4vw, 18px);
-  font-weight: 700;
-  line-height: 1.2;
+.jobs div p {
+  max-width: 66ch;
+  font-size: 17px;
+  line-height: 1.5;
 }
-.tl-role {
-  display: block;
-  margin-top: var(--s1);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+.jobs .job-title {
+  margin-bottom: var(--s1);
+  font-weight: 500;
 }
-.tl-track {
-  position: relative;
-  height: var(--s4);
+
+/* ---------- cards: three ruled columns ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s8) var(--gap);
 }
-/* the tenure bar; short stints keep an 8px floor */
-.tl-bar {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  left: calc(var(--from) * 1%);
-  width: max(var(--s2), calc(var(--w) * 1%));
-  height: var(--rule-bar);
-  background: currentColor;
+.cards > div {
+  border-top: var(--rule-base) solid currentColor;
+  padding-top: var(--s4);
 }
-/* current role: an arrowhead pointing at "now" */
-.tl-row--now .tl-bar {
-  width: max(var(--s2), calc(var(--w) * 1% - var(--s2))); /* leave room for the 8px head */
-}
-.tl-row--now .tl-bar::after {
-  content: "";
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-  border-left: 8px solid currentColor;
-  border-top: 6px solid transparent;
-  border-bottom: 6px solid transparent;
+.cards p {
+  margin: var(--s3) 0 var(--s4);
 }
 
 /* ---------- stack: compact label / list rows ---------- */
@@ -678,24 +540,22 @@ p {
   .hero-grid { grid-template-columns: 1.08fr 0.92fr; }
   .contact { grid-template-columns: 1fr 1fr; }
 }
+@media (min-width: 700px) {
+  .story { grid-template-columns: 1fr 1fr; }
+  .questions article { grid-template-columns: 4fr 8fr; }
+  .jobs li { grid-template-columns: 4fr 8fr; align-items: baseline; }
+}
 @media (min-width: 880px) {
-  .mandates,
-  .principles { grid-template-columns: repeat(3, 1fr); }
+  .cards { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 900px) {
   .stat-band { grid-template-columns: repeat(4, 1fr); column-gap: var(--gap); }
   .stat { border-bottom: 0; }
 }
-@media (min-width: 1024px) {
-  .work { grid-template-columns: 4fr 8fr; }
-  /* desktop shows every fact; site.js opens the <details>, this hides its toggle */
-  .more > summary { display: none; }
-}
 
 /* ---- Touch: comfortable hit areas (>=44px) on coarse pointers ---- */
 @media (pointer: coarse) {
   .nav a { min-height: var(--s11); display: inline-flex; align-items: center; }
-  .more > summary { min-height: var(--s11); display: flex; align-items: center; }
 }
 
 /* ---- Mobile navigation: the row becomes an accessible disclosure ---- */
@@ -732,14 +592,6 @@ p {
     margin-top: var(--s4);
     border: var(--rule-base) solid var(--ground);
   }
-}
-@media (max-width: 559.98px) {
-  /* career timeline: no room for the positioned axis — each bar becomes a duration
-     sparkline (length = tenure); the per-row dates carry "when" */
-  .tl-axis { display: none; }
-  .tl-row { grid-template-columns: 1fr; gap: var(--s2); }
-  .tl-bar { left: 0; width: max(var(--s2), calc(var(--dur) * 1%)); }
-  .tl-row--now .tl-bar { width: max(var(--s2), calc(var(--dur) * 1% - var(--s2))); }
 }
 
 /* ---- Motion: the section rule grows on entry (rule growth, 240ms linear — the
